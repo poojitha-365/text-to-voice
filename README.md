@@ -3,6 +3,15 @@
 A multilingual text-to-speech web application built with Next.js, TypeScript,
 FastAPI and Microsoft Edge neural voices.
 
+## Open the local app
+
+After starting the frontend and backend, open the application on your computer:
+
+[Open Voicecraft on localhost](http://localhost:3001)
+
+The link opens `http://localhost:3001` in your local browser. The frontend and
+backend must be running on your machine for this link to work.
+
 ## Supported languages
 
 - English (`en-US`)
