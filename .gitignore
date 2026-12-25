@@ -4,6 +4,7 @@ node_modules/
 out/
 build/
 dist/
+next-env.d.ts
 
 # Python
 __pycache__/
