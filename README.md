@@ -30,7 +30,6 @@ Optional backend environment variables:
 ### Frontend
 
 ```powershell
-cd frontend
 npm install
 copy .env.example .env.local
 npm run dev
@@ -42,7 +41,6 @@ Open `http://localhost:3000`.
 
 ```powershell
 python -m pytest backend\tests
-cd frontend
 npm run lint
 npm run build
 ```
