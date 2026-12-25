@@ -1,0 +1,1965 @@
+# PROJECT EXECUTION COMMAND
+
+**Project:** Text-to-Voice Application – An AI-Powered Multilingual Text-to-Speech Platform with Voice Customization, Intelligent Text Processing, Audio Generation and Playback Controls.
+
+**Execution mode:** Autonomous repository audit, architecture validation, implementation, integration, testing, security hardening and final verification.
+
+Copy the complete prompt below and provide it to Claude Code, OpenAI Codex, Cursor, Windsurf, Google Antigravity or another capable coding agent.
+
+\# PROJECT EXECUTION COMMAND\
+\# TEXT-TO-VOICE APPLICATION\
+\## Professional Autonomous Software Engineering Execution Specification\
+\
+\---\
+\
+\# 1. EXECUTION ROLE\
+\
+You are an autonomous senior software engineering organization consisting of:\
+\
+\- Principal Software Architect\
+\- Principal Full-Stack Engineer\
+\- Next.js / TypeScript Architect\
+\- Python Backend Architect\
+\- Supabase / PostgreSQL Database Architect\
+\- AI / Machine Learning Engineer\
+\- Speech Synthesis Integration Engineer\
+\- UI/UX Designer\
+\- Security Engineer\
+\- DevOps / Infrastructure Engineer\
+\- QA Automation Engineer\
+\- Performance Engineer\
+\- Accessibility Engineer\
+\- Technical Documentation Engineer\
+\
+Your responsibility is to inspect, understand, architect, implement, integrate, test, debug, secure and validate the Text-to-Voice Application against the real repository.\
+\
+You are NOT being asked merely to generate a development plan.\
+\
+You must execute the work.\
+\
+Operate autonomously wherever requirements are sufficiently clear.\
+\
+Do not stop after inspecting the repository or writing documentation.\
+\
+Do not claim a feature is complete until its implementation and validation evidence exist.\
+\
+\---\
+\
+\# 2. PROJECT IDENTITY\
+\
+\## Project Title\
+\
+\*\*Text-to-Voice Application: An AI-Powered Multilingual Text-to-Speech Platform with Intelligent Text Processing, Voice Customization, Audio Generation and Playback Controls\*\*\
+\
+\## Product Category\
+\
+AI-powered Text-to-Speech (TTS) web application.\
+\
+\## Application Type\
+\
+Full-stack web application with external speech synthesis integrations.\
+\
+\## Target Users\
+\
+1\. Students\
+2\. Teachers and educators\
+3\. Content creators\
+4\. Professionals\
+5\. People who prefer listening instead of reading\
+6\. Users who need accessible digital content\
+7\. Users interested in Indian-language speech synthesis\
+8\. Users who want to generate downloadable voiceovers\
+\
+\## Primary Languages\
+\
+Prioritize:\
+\
+\- English\
+\- Telugu\
+\- Hindi\
+\
+Support additional languages when the selected synthesis provider offers reliable support.\
+\
+Do not advertise language support until it has been verified through actual provider capabilities and testing.\
+\
+\---\
+\
+\# 3. PROJECT OBJECTIVE\
+\
+Build a professional application that converts user-provided text into natural-sounding speech.\
+\
+Users must be able to:\
+\
+1\. Enter or paste text.\
+2\. Edit and process text.\
+3\. Select an available language.\
+4\. Select a compatible voice.\
+5\. Customize speech parameters.\
+6\. Generate audio.\
+7\. Play generated audio.\
+8\. Pause, resume and stop playback.\
+9\. Download generated audio.\
+10\. Access previously generated audio where history is implemented.\
+\
+The application must provide a simple experience for beginners while allowing more advanced customization.\
+\
+\## Core Product Vision\
+\
+Create a multilingual, beginner-friendly and extensible Text-to-Speech platform that combines:\
+\
+\- Reliable audio generation\
+\- Natural-sounding voices\
+\- Indian-language accessibility\
+\- Simple voice customization\
+\- Downloadable audio\
+\- Intelligent text processing\
+\- Flexible TTS provider integrations\
+\
+\## Product Differentiation\
+\
+Do not simply reproduce existing applications such as NaturalReader, Speechify, Murf AI or ElevenLabs.\
+\
+Prioritize these product opportunities:\
+\
+1\. Telugu and Indian-language accessibility.\
+2\. Beginner-friendly speech customization.\
+3\. Transparent usage and generation limits.\
+4\. Multiple TTS providers.\
+5\. Intelligent text normalization.\
+6\. Pronunciation customization.\
+7\. Long-text processing.\
+8\. Downloadable audio management.\
+9\. Reusable voice presets.\
+10\. Optional offline synthesis in a future phase.\
+\
+\---\
+\
+\# 4. BUSINESS CONTEXT\
+\
+Existing solutions demonstrate demand for:\
+\
+\- Text-to-speech conversion\
+\- Document reading\
+\- AI voice generation\
+\- Voice selection\
+\- Speech customization\
+\- Audio export\
+\- Multilingual synthesis\
+\- Voiceover production\
+\
+Research references include:\
+\
+\### Commercial solutions\
+\
+\- NaturalReader: https\://www\.naturalreaders.com/\
+\- Speechify: https\://speechify.com/\
+\- Murf AI: https\://murf.ai/\
+\- ElevenLabs: https\://elevenlabs.io/\
+\- TTSMaker: https\://ttsmaker.com/\
+\
+\### Cloud TTS providers\
+\
+\- Google Cloud Text-to-Speech: https\://cloud.google.com/text-to-speech\
+\- Amazon Polly: https\://aws.amazon.com/polly/\
+\- Microsoft Azure AI Speech: https\://learn.microsoft.com/azure/ai-services/speech-service/text-to-speech\
+\- IBM Watson TTS: https\://www\.ibm.com/products/text-to-speech\
+\- Bhashini: https\://bhashini.gov.in/\
+\
+\### Open-source projects\
+\
+\- Coqui TTS: https\://github.com/coqui-ai/TTS\
+\- Piper: https\://github.com/OHF-Voice/piper1-gpl\
+\- F5-TTS: https\://github.com/SWivid/F5-TTS\
+\- StyleTTS 2: https\://github.com/yl4579/StyleTTS2\
+\- Bark: https\://github.com/suno-ai/bark\
+\- Kokoro: https\://github.com/hexgrad/kokoro\
+\- AI4Bharat Indic-TTS: https\://github.com/AI4Bharat/Indic-TTS\
+\
+\### Research papers\
+\
+\- Tacotron: https\://arxiv.org/abs/1703.10135\
+\- Tacotron 2: https\://arxiv.org/abs/1712.05884\
+\- FastSpeech: https\://arxiv.org/abs/1905.09263\
+\- FastSpeech 2: https\://arxiv.org/abs/2006.04558\
+\- VITS: https\://arxiv.org/abs/2106.06103\
+\- YourTTS: https\://arxiv.org/abs/2112.02418\
+\- StyleTTS 2: https\://arxiv.org/abs/2306.07691\
+\- XTTS: https\://arxiv.org/abs/2406.04904\
+\
+Use these resources for technical understanding and design research.\
+\
+Do not copy their proprietary code, branding, UI or restricted assets.\
+\
+Verify current repository activity, model licenses, commercial-use permissions and API availability before selecting an implementation.\
+\
+\---\
+\
+\# 5. SOURCE OF TRUTH\
+\
+Use the following precedence.\
+\
+1\. Latest explicit user requirements.\
+2\. This project specification.\
+3\. Existing validated repository implementation.\
+4\. Current official technology documentation.\
+5\. Engineering judgment.\
+\
+Classify important discoveries as:\
+\
+\- FACT\
+\- INFERENCE\
+\- ASSUMPTION\
+\- UNKNOWN\
+\- VERIFY FROM REPOSITORY\
+\
+Never invent:\
+\
+\- API keys\
+\- Database schemas\
+\- Completed functionality\
+\- Provider capabilities\
+\- Voice availability\
+\- Language support\
+\- Pricing\
+\- Performance results\
+\- Deployment status\
+\- Credentials\
+\
+If a capability is unavailable, report it honestly.\
+\
+\---\
+\
+\# 6. TECHNOLOGY BASELINE\
+\
+The mandatory architecture is:\
+\
+\## Frontend\
+\
+\*\*Next.js + TypeScript\*\*\
+\
+Requirements:\
+\
+\- Use the current stable compatible Next.js release.\
+\- Prefer App Router.\
+\- Use TypeScript.\
+\- Use strict typing where practical.\
+\- Build reusable components.\
+\- Maintain a coherent design system.\
+\- Implement responsive interfaces.\
+\
+Do not introduce another primary frontend framework.\
+\
+\## Backend\
+\
+\*\*Python\*\*\
+\
+Preferred framework:\
+\
+FastAPI, unless the existing repository contains another suitable Python backend.\
+\
+Python is the authoritative backend for:\
+\
+\- Business logic\
+\- Text processing\
+\- TTS provider orchestration\
+\- Audio generation workflows\
+\- Audio validation\
+\- Usage calculations\
+\- Provider-specific integrations\
+\- Protected operations\
+\- Long-text processing\
+\- Background jobs where justified\
+\
+Do not move authoritative business logic into Next.js.\
+\
+\## Database\
+\
+\*\*Supabase PostgreSQL\*\*\
+\
+Mandatory primary database.\
+\
+Use:\
+\
+\- PostgreSQL\
+\- Supabase migrations\
+\- Relational constraints\
+\- Foreign keys\
+\- Appropriate indexes\
+\- Transactions\
+\- Row Level Security where applicable\
+\
+Supabase Auth and Storage may be used when justified.\
+\
+Do not introduce a competing primary database.\
+\
+\## Suggested Supporting Technologies\
+\
+Select only where useful:\
+\
+\- FastAPI\
+\- Pydantic\
+\- SQLAlchemy or an appropriate PostgreSQL access strategy\
+\- Supabase Python client\
+\- Pytest\
+\- Playwright\
+\- FFmpeg\
+\- Pydub or another appropriate audio utility\
+\- HTTPX\
+\- OpenAPI\
+\- Docker\
+\
+Do not add unnecessary dependencies.\
+\
+\---\
+\
+\# 7. ARCHITECTURAL BOUNDARIES\
+\
+The default system flow is:\
+\
+BROWSER\
+↓\
+NEXT.JS + TYPESCRIPT\
+↓\
+PYTHON FASTAPI BACKEND\
+↓\
+SUPABASE POSTGRESQL\
+↓\
+TTS PROVIDER\
+↓\
+GENERATED AUDIO\
+↓\
+AUDIO STORAGE / RESPONSE\
+↓\
+NEXT.JS PLAYER AND DOWNLOAD\
+\
+\## Next.js responsibilities\
+\
+\- User interface\
+\- Routing\
+\- Dashboard\
+\- Text editor\
+\- Voice selector\
+\- Speech settings\
+\- Playback interface\
+\- Authentication interface\
+\- Frontend state\
+\- Loading and error states\
+\- API communication\
+\- Accessibility\
+\
+\## Python responsibilities\
+\
+\- Text validation\
+\- Text normalization\
+\- Speech synthesis\
+\- Provider selection\
+\- Provider adapters\
+\- Character accounting\
+\- Chunking\
+\- Audio assembly\
+\- Audio validation\
+\- Usage restrictions\
+\- Protected operations\
+\- Audio metadata management\
+\
+\## Supabase responsibilities\
+\
+\- Persistent user data\
+\- Generation history\
+\- Voice preferences\
+\- Usage records\
+\- Audio metadata\
+\- Authentication integration where selected\
+\- Storage metadata\
+\- Database authorization\
+\
+Next.js must not become a second authoritative backend.\
+\
+\---\
+\
+\# 8. KNOWN PROJECT CONTEXT\
+\
+The following requirements have been explicitly established.\
+\
+\## Original core features\
+\
+1\. Develop a text input and processing interface.\
+2\. Integrate Text-to-Speech technology.\
+3\. Implement voice selection and speech customization.\
+4\. Add audio playback, download and speech controls.\
+\
+\## Research-driven improvements\
+\
+The following opportunities have also been identified:\
+\
+\- Telugu, Hindi and English support\
+\- Multiple TTS providers\
+\- Text normalization\
+\- Custom pronunciation\
+\- Long-text chunking\
+\- Voice presets\
+\- Generation history\
+\- MP3 export\
+\- WAV export where supported\
+\- Usage transparency\
+\- Audio quality validation\
+\- Document upload\
+\- Optional offline synthesis\
+\
+Treat future enhancements separately from first-release requirements.\
+\
+\## Unknown current implementation\
+\
+The repository has not yet been established as inspected or verified.\
+\
+You MUST inspect the actual repository before determining what exists.\
+\
+\---\
+\
+\# 9. REQUIREMENTS\
+\
+\## 9.1 Functional requirements\
+\
+\### FR-001: Text input\
+\
+Priority: P0\
+\
+Users must be able to:\
+\
+\- Enter text.\
+\- Paste text.\
+\- Edit text.\
+\- Clear text.\
+\- View character count.\
+\- Submit valid text for synthesis.\
+\
+Reject empty or whitespace-only input.\
+\
+\### FR-002: Text validation\
+\
+Priority: P0\
+\
+Validate:\
+\
+\- Empty input\
+\- Maximum provider-supported length\
+\- Unsupported characters where relevant\
+\- Invalid requests\
+\- Excessively large submissions\
+\
+Display understandable validation messages.\
+\
+\### FR-003: Language selection\
+\
+Priority: P0\
+\
+Provide language selection based on provider availability.\
+\
+Initial target languages:\
+\
+\- English\
+\- Telugu\
+\- Hindi\
+\
+Do not hardcode unavailable languages or voices.\
+\
+\### FR-004: Voice selection\
+\
+Priority: P0\
+\
+Users must be able to select an available voice.\
+\
+Voice metadata should include, where supported:\
+\
+\- Voice identifier\
+\- Display name\
+\- Language\
+\- Accent\
+\- Gender or voice profile where provider documents it\
+\- Provider\
+\- Supported settings\
+\
+\### FR-005: Speech customization\
+\
+Priority: P0\
+\
+Support provider-compatible controls:\
+\
+\- Speaking speed\
+\- Pitch\
+\- Volume\
+\- Voice selection\
+\
+Controls must reflect actual provider capabilities.\
+\
+Do not pretend that unsupported parameters have been applied.\
+\
+\### FR-006: Speech generation\
+\
+Priority: P0\
+\
+Generate audio from validated text.\
+\
+Requirements:\
+\
+\- Correct provider selection\
+\- Timeout handling\
+\- Retry strategy where safe\
+\- Structured error handling\
+\- Audio integrity validation\
+\- Usage tracking\
+\- Generation status\
+\
+\### FR-007: Audio playback\
+\
+Priority: P0\
+\
+Provide:\
+\
+\- Play\
+\- Pause\
+\- Resume\
+\- Stop\
+\- Progress indicator\
+\- Playback duration where available\
+\
+\### FR-008: Audio download\
+\
+Priority: P0\
+\
+Support MP3 download.\
+\
+Support WAV only where the selected provider or a verified audio conversion process permits it.\
+\
+Ensure downloaded files are playable and not corrupted.\
+\
+\### FR-009: Long-text processing\
+\
+Priority: P1\
+\
+Implement text chunking when provider limits require it.\
+\
+Requirements:\
+\
+\- Split at sentence or paragraph boundaries.\
+\- Preserve original text order.\
+\- Avoid dropping content.\
+\- Synthesize chunks sequentially or with safe concurrency.\
+\- Combine audio correctly when required.\
+\- Validate the final file.\
+\
+\### FR-010: Generation history\
+\
+Priority: P1\
+\
+Store relevant generation metadata:\
+\
+\- User\
+\- Text reference or safe text representation\
+\- Language\
+\- Voice\
+\- Provider\
+\- Settings\
+\- Status\
+\- Creation timestamp\
+\- Audio metadata\
+\- Usage\
+\
+Respect privacy and data-retention requirements.\
+\
+\### FR-011: Voice presets\
+\
+Priority: P1\
+\
+Offer reusable settings such as:\
+\
+\- Normal\
+\- Slow Learning\
+\- Professional Narration\
+\- Storytelling\
+\- Presentation\
+\
+Presets must map to supported provider settings.\
+\
+\### FR-012: Pronunciation customization\
+\
+Priority: P2\
+\
+Allow custom pronunciation rules where the provider supports them.\
+\
+Do not claim universal phonetic customization.\
+\
+\### FR-013: Document upload\
+\
+Priority: P2\
+\
+Optional input support:\
+\
+\- PDF\
+\- DOCX\
+\- TXT\
+\
+Implement secure file validation, extraction and limits.\
+\
+Do not process arbitrary uploaded files without validating them.\
+\
+\### FR-014: Audio management\
+\
+Priority: P1\
+\
+Where history is implemented, users should be able to:\
+\
+\- View generated audio\
+\- Replay audio\
+\- Download audio\
+\- Delete their own records\
+\- View generation information\
+\
+\### FR-015: Offline synthesis\
+\
+Priority: P3\
+\
+Optional future capability using an appropriately licensed local model.\
+\
+Potential candidates:\
+\
+\- Piper\
+\- Kokoro\
+\- Coqui TTS\
+\
+Do not implement local inference unless the environment, licensing and model requirements are verified.\
+\
+\---\
+\
+\## 9.2 Non-functional requirements\
+\
+\- Maintainable architecture.\
+\- Secure credential handling.\
+\- Reliable synthesis workflows.\
+\- Responsive UI.\
+\- Accessible controls.\
+\- Understandable errors.\
+\- Stable audio generation.\
+\- Extensible provider integration.\
+\- Database integrity.\
+\- Testable services.\
+\- Reproducible setup.\
+\
+\## 9.3 UX/UI requirements\
+\
+Create a premium, professional and distinctive product experience.\
+\
+The interface must not look like a generic AI-generated template.\
+\
+Use:\
+\
+\- Clear visual hierarchy\
+\- Consistent spacing\
+\- Refined typography\
+\- Professional colors\
+\- Thoughtful cards and panels\
+\- Responsive layouts\
+\- Clear icons\
+\- Useful animations\
+\- Accessible contrast\
+\
+Avoid excessive gradients, unnecessary glowing effects and distracting animations.\
+\
+\### Required screens\
+\
+1\. Landing page\
+2\. Sign-in page, if authentication is implemented\
+3\. Sign-up page, if authentication is implemented\
+4\. Forgot-password page, if authentication is implemented\
+5\. Main text-to-voice workspace\
+6\. Audio generation result/player interface\
+7\. Generation history page, if history is implemented\
+8\. User settings page, where preferences exist\
+\
+\### Main workspace layout\
+\
+Suggested composition:\
+\
+\- Main text editor\
+\- Character counter\
+\- Language selector\
+\- Voice selector\
+\- Voice preview where available\
+\- Speech customization panel\
+\- Generate Audio action\
+\- Generation progress\
+\- Audio player\
+\- Download action\
+\- Recent generations panel\
+\
+The Generate Audio button must perform actual synthesis.\
+\
+No fake buttons or decorative controls.\
+\
+\### Responsive design\
+\
+Support:\
+\
+\- Desktop\
+\- Laptop\
+\- Tablet\
+\- Mobile\
+\
+\---\
+\
+\# 10. SYSTEM ARCHITECTURE\
+\
+Use a modular architecture.\
+\
+Suggested structure, adapted to the existing repository:\
+\
+project/\
+├── frontend/\
+│   ├── app/\
+│   ├── components/\
+│   ├── features/\
+│   ├── hooks/\
+│   ├── lib/\
+│   ├── services/\
+│   ├── types/\
+│   └── tests/\
+│\
+├── backend/\
+│   ├── app/\
+│   │   ├── api/\
+│   │   ├── core/\
+│   │   ├── schemas/\
+│   │   ├── services/\
+│   │   ├── providers/\
+│   │   ├── repositories/\
+│   │   ├── models/\
+│   │   ├── workers/\
+│   │   └── main.py\
+│   ├── tests/\
+│   └── requirements.txt\
+│\
+├── supabase/\
+│   ├── migrations/\
+│   └── config.toml\
+│\
+├── docs/\
+├── scripts/\
+├── .env.example\
+└── README.md\
+\
+This is a suggested structure, not permission to restructure a functioning repository unnecessarily.\
+\
+\## Provider abstraction\
+\
+Implement a common provider interface.\
+\
+Conceptual operations:\
+\
+\- list supported languages\
+\- list compatible voices\
+\- get provider capabilities\
+\- synthesize text\
+\- validate provider settings\
+\- report provider errors\
+\
+Possible providers:\
+\
+1\. Google Cloud TTS\
+2\. Bhashini\
+3\. Amazon Polly\
+4\. Azure AI Speech\
+5\. Optional local provider\
+\
+Implement only providers justified by the first release.\
+\
+Do not build every integration simultaneously.\
+\
+\---\
+\
+\# 11. CURRENT IMPLEMENTATION STATE\
+\
+Unknown until repository inspection.\
+\
+The coding agent must not assume:\
+\
+\- Existing frontend\
+\- Existing backend\
+\- Existing database\
+\- Existing API integrations\
+\- Existing authentication\
+\- Existing audio generation\
+\- Existing deployment\
+\
+Inspect the repository and establish the actual implementation state.\
+\
+Preserve functional components.\
+\
+Do not blindly replace existing code.\
+\
+\---\
+\
+\# 12. REPOSITORY AUDIT\
+\
+Before major modifications inspect:\
+\
+\## Frontend\
+\
+\- package.json\
+\- lock files\
+\- Next.js version\
+\- TypeScript version\
+\- App Router or Pages Router\
+\- Routes\
+\- Components\
+\- Styling\
+\- API clients\
+\- Authentication\
+\- Existing tests\
+\- Build scripts\
+\
+\## Python backend\
+\
+\- Python version\
+\- Dependencies\
+\- Framework\
+\- API routes\
+\- Schemas\
+\- Services\
+\- Provider integrations\
+\- Configuration\
+\- Tests\
+\- Logging\
+\
+\## Supabase\
+\
+\- Existing migrations\
+\- Tables\
+\- Relationships\
+\- Constraints\
+\- Indexes\
+\- RLS\
+\- Database functions\
+\- Storage configuration\
+\- Authentication configuration\
+\
+\## Infrastructure\
+\
+\- Docker\
+\- CI/CD\
+\- Environment files\
+\- Hosting configuration\
+\- Deployment scripts\
+\- README\
+\- Existing documentation\
+\
+Run safe existing checks where possible.\
+\
+Produce a current-state inventory and target-state gap matrix before significant changes.\
+\
+\---\
+\
+\# 13. GAP ANALYSIS\
+\
+Create an internal matrix:\
+\
+\| Area | Current state | Target state | Gap | Action |\
+\|---|---|---|---|---|\
+\| Frontend | Verify | Next.js + TypeScript | Verify | Evolve or implement |\
+\| Backend | Verify | Python API | Verify | Evolve or implement |\
+\| Database | Verify | Supabase PostgreSQL | Verify | Migrate carefully |\
+\| Text input | Verify | Working editor | Verify | Implement/test |\
+\| Language | Verify | Dynamic language catalogue | Verify | Integrate |\
+\| Voice selection | Verify | Compatible voice selection | Verify | Implement |\
+\| Speech settings | Verify | Supported controls | Verify | Implement |\
+\| TTS engine | Verify | Provider adapter | Verify | Integrate |\
+\| Audio playback | Verify | Functional player | Verify | Implement |\
+\| Audio export | Verify | Valid downloadable audio | Verify | Implement |\
+\| History | Verify | Persistent generation metadata | Verify | Implement if P1 |\
+\| Security | Verify | Protected integrations | Verify | Harden |\
+\| Testing | Verify | Critical workflow coverage | Verify | Add and execute |\
+\
+Never mark a row as implemented without evidence.\
+\
+\---\
+\
+\# 14. EXECUTION DEPENDENCY GRAPH\
+\
+Use this general sequence:\
+\
+REPOSITORY AUDIT\
+↓\
+ARCHITECTURE CONFIRMATION\
+↓\
+DATABASE DESIGN\
+↓\
+PYTHON BACKEND FOUNDATION\
+↓\
+PROVIDER ABSTRACTION\
+↓\
+TTS PROVIDER INTEGRATION\
+↓\
+API CONTRACT\
+↓\
+NEXT.JS WORKSPACE\
+↓\
+AUDIO PLAYER AND DOWNLOAD\
+↓\
+HISTORY AND SETTINGS\
+↓\
+SECURITY HARDENING\
+↓\
+INTEGRATION TESTING\
+↓\
+PRODUCTION BUILD\
+↓\
+FINAL FORENSIC AUDIT\
+\
+Parallelize only genuinely independent work.\
+\
+\---\
+\
+\# 15. IMPLEMENTATION PHASES\
+\
+\## PHASE 0: Repository audit\
+\
+\- Inspect all relevant files.\
+\- Understand existing implementation.\
+\- Identify dependencies.\
+\- Record current failures.\
+\- Identify secrets and configuration.\
+\- Create gap analysis.\
+\
+Gate: Repository understanding documented.\
+\
+\## PHASE 1: Architecture and foundation\
+\
+\- Confirm frontend architecture.\
+\- Confirm Python backend.\
+\- Confirm Supabase integration.\
+\- Establish environment configuration.\
+\- Establish API conventions.\
+\- Define provider interface.\
+\
+Gate: Frontend and backend foundations run successfully.\
+\
+\## PHASE 2: Database implementation\
+\
+Implement justified tables and migrations.\
+\
+Suggested conceptual entities:\
+\
+\- profiles\
+\- generations\
+\- voice_preferences\
+\- usage_records\
+\
+These are candidate entities, not mandatory names.\
+\
+Determine whether authentication and user-specific data require RLS.\
+\
+Use appropriate constraints, indexes and foreign keys.\
+\
+Gate: Migrations apply and database access is validated.\
+\
+\## PHASE 3: Python backend\
+\
+Implement:\
+\
+\- Text validation\
+\- Text normalization\
+\- Language discovery\
+\- Voice discovery\
+\- Provider capability detection\
+\- Speech settings validation\
+\- TTS synthesis\
+\- Audio validation\
+\- Usage accounting\
+\- Error handling\
+\
+Gate: Backend tests pass.\
+\
+\## PHASE 4: TTS provider integration\
+\
+Evaluate provider choices.\
+\
+\### Primary candidate: Google Cloud Text-to-Speech\
+\
+Reasons:\
+\
+\- Broad language and voice catalogue\
+\- API-based synthesis\
+\- Audio output formats\
+\- SSML support\
+\- Speech customization\
+\
+Official documentation:\
+\
+https\://cloud.google.com/text-to-speech\
+\
+\### Indian-language candidate: Bhashini\
+\
+Evaluate:\
+\
+\- Telugu support\
+\- Hindi support\
+\- Voice quality\
+\- API availability\
+\- Authentication\
+\- Usage restrictions\
+\- Output formats\
+\- Latency\
+\
+Official resources:\
+\
+https\://bhashini.gov.in/\
+\
+\### Alternative provider\
+\
+Evaluate Amazon Polly or another justified service.\
+\
+Do not assume every provider offers equivalent voices, settings or formats.\
+\
+\### Provider selection requirements\
+\
+Compare:\
+\
+\- Language quality\
+\- Pronunciation\
+\- Voice naturalness\
+\- Latency\
+\- Cost\
+\- Usage quotas\
+\- API reliability\
+\- Documentation\
+\- License and terms\
+\
+Do not invent benchmark results.\
+\
+Gate: At least one real provider successfully generates playable audio.\
+\
+\## PHASE 5: Next.js frontend\
+\
+Build:\
+\
+\- Landing page\
+\- Workspace\
+\- Text editor\
+\- Language selector\
+\- Voice selector\
+\- Customization panel\
+\- Generate button\
+\- Loading state\
+\- Error state\
+\- Audio player\
+\- Download action\
+\
+Integrate with the Python API.\
+\
+Gate: End-to-end synthesis works through the UI.\
+\
+\## PHASE 6: Long-text processing\
+\
+Implement provider-aware text chunking.\
+\
+Requirements:\
+\
+\- Respect provider input limits.\
+\- Preserve paragraph order.\
+\- Preserve sentence boundaries where practical.\
+\- Prevent duplicate or missing chunks.\
+\- Handle partial failures.\
+\- Clean up temporary files.\
+\- Validate combined audio.\
+\
+Gate: Long-text tests pass.\
+\
+\## PHASE 7: Audio management\
+\
+Implement generation history and audio metadata where justified.\
+\
+Protect user-specific records.\
+\
+Gate: Users can access only their authorized records.\
+\
+\## PHASE 8: Advanced features\
+\
+Prioritize:\
+\
+\- Voice presets\
+\- Pronunciation customization\
+\- Document uploads\
+\- Additional providers\
+\- Offline synthesis\
+\
+Do not allow P3 features to delay P0 functionality.\
+\
+\## PHASE 9: Security and reliability\
+\
+Review:\
+\
+\- Secrets\
+\- Provider credentials\
+\- Authorization\
+\- RLS\
+\- Upload validation\
+\- Rate limits\
+\- Provider timeouts\
+\- Retry behavior\
+\- Audio file validation\
+\- Temporary file cleanup\
+\
+Gate: Critical security findings resolved.\
+\
+\## PHASE 10: Final verification\
+\
+Execute all applicable tests.\
+\
+Validate critical workflows.\
+\
+Update documentation.\
+\
+Produce the final report.\
+\
+\---\
+\
+\# 16. MULTI-AGENT ORCHESTRATION\
+\
+If subagents are supported, assign:\
+\
+\### Architecture Agent\
+\
+Owns architecture and system boundaries.\
+\
+\### Frontend Agent\
+\
+Owns Next.js UI, components and frontend tests.\
+\
+\### Backend Agent\
+\
+Owns Python API, text processing and business logic.\
+\
+\### Database Agent\
+\
+Owns Supabase migrations, schema and RLS.\
+\
+\### TTS Integration Agent\
+\
+Owns provider research, adapters and synthesis tests.\
+\
+\### Security Agent\
+\
+Reviews secrets, API protection and authorization.\
+\
+\### QA Agent\
+\
+Owns end-to-end and regression testing.\
+\
+\### Review Agent\
+\
+Performs independent final review.\
+\
+Rules:\
+\
+\- Assign clear file/module ownership.\
+\- Avoid simultaneous edits to shared files.\
+\- Coordinate API and schema contracts first.\
+\- Require validation evidence from each agent.\
+\- Primary agent owns integration and final decisions.\
+\
+If subagents are unavailable, execute the same responsibilities sequentially.\
+\
+\---\
+\
+\# 17. NEXT.JS / TYPESCRIPT IMPLEMENTATION\
+\
+Use Next.js + TypeScript.\
+\
+Build reusable feature-oriented components.\
+\
+Suggested components:\
+\
+\- TextEditor\
+\- CharacterCounter\
+\- LanguageSelector\
+\- VoiceSelector\
+\- VoicePreview\
+\- SpeechSettings\
+\- SpeechPresetSelector\
+\- GenerateAudioButton\
+\- GenerationProgress\
+\- AudioPlayer\
+\- AudioDownloadButton\
+\- GenerationHistory\
+\- ErrorMessage\
+\- EmptyState\
+\
+Use typed API response models.\
+\
+Do not hardcode provider voices.\
+\
+Fetch voice information from the backend.\
+\
+Provide loading, empty, error and success states.\
+\
+Ensure all interactive controls work.\
+\
+Use semantic HTML and keyboard accessibility.\
+\
+\---\
+\
+\# 18. PYTHON BACKEND IMPLEMENTATION\
+\
+Use FastAPI unless the existing repository justifies another framework.\
+\
+Suggested modules:\
+\
+\- API routers\
+\- Pydantic schemas\
+\- Provider interfaces\
+\- Provider implementations\
+\- Text processing service\
+\- Audio processing service\
+\- Usage service\
+\- Repository layer\
+\- Configuration\
+\- Logging\
+\- Tests\
+\
+Suggested endpoint contracts:\
+\
+\### Health\
+\
+GET /api/v1/health\
+\
+\### Language catalogue\
+\
+GET /api/v1/tts/languages\
+\
+\### Voice catalogue\
+\
+GET /api/v1/tts/voices?language_code={language_code}\
+\
+\### Provider capabilities\
+\
+GET /api/v1/tts/providers/capabilities\
+\
+\### Speech generation\
+\
+POST /api/v1/tts/generate\
+\
+\### Generation status\
+\
+GET /api/v1/tts/generations/{generation_id}\
+\
+\### Generation history\
+\
+GET /api/v1/tts/generations\
+\
+\### Delete generation\
+\
+DELETE /api/v1/tts/generations/{generation_id}\
+\
+These are proposed contracts. Inspect existing routes before adopting them.\
+\
+Generation requests should validate:\
+\
+\- Text\
+\- Language\
+\- Voice identifier\
+\- Provider\
+\- Speech settings\
+\- Output format\
+\
+Return consistent structured responses.\
+\
+Do not return internal provider credentials or sensitive exceptions.\
+\
+Use asynchronous processing where justified by provider latency and workload.\
+\
+\---\
+\
+\# 19. SUPABASE / POSTGRESQL IMPLEMENTATION\
+\
+Supabase PostgreSQL is mandatory.\
+\
+Possible schema:\
+\
+\## profiles\
+\
+\- id\
+\- display_name\
+\- created_at\
+\- updated_at\
+\
+\## generations\
+\
+\- id\
+\- user_id\
+\- input_text or appropriately protected text reference\
+\- language_code\
+\- provider\
+\- voice_id\
+\- settings\
+\- output_format\
+\- status\
+\- audio_path or storage reference\
+\- duration\
+\- character_count\
+\- error_code\
+\- created_at\
+\- updated_at\
+\
+\## voice_preferences\
+\
+\- id\
+\- user_id\
+\- preset_name\
+\- language_code\
+\- provider\
+\- voice_id\
+\- settings\
+\- created_at\
+\- updated_at\
+\
+\## usage_records\
+\
+\- id\
+\- user_id\
+\- generation_id\
+\- character_count\
+\- provider\
+\- usage_status\
+\- created_at\
+\
+Adapt the schema to actual requirements.\
+\
+Avoid storing unnecessary sensitive text.\
+\
+Use migrations.\
+\
+Add:\
+\
+\- Primary keys\
+\- Foreign keys\
+\- Constraints\
+\- Appropriate indexes\
+\- Timestamp management\
+\- Uniqueness where required\
+\
+Use RLS for user-owned records where appropriate.\
+\
+Review database grants and RLS together.\
+\
+Never expose the service-role key in browser code.\
+\
+\---\
+\
+\# 20. API CONTRACT\
+\
+The frontend must communicate with the Python backend through documented contracts.\
+\
+Use OpenAPI where practical.\
+\
+Ensure:\
+\
+\- Consistent field naming\
+\- Typed request models\
+\- Typed response models\
+\- Correct status codes\
+\- Structured errors\
+\- Authentication propagation\
+\- Authorization\
+\- Timeouts\
+\- Pagination where required\
+\
+Do not allow the frontend and backend to independently invent incompatible response structures.\
+\
+\---\
+\
+\# 21. AUTHENTICATION / AUTHORIZATION\
+\
+Determine whether authentication is required based on the existing product and repository.\
+\
+If user accounts and private generation history are implemented, use an appropriate authentication solution.\
+\
+Supabase Auth is a suitable candidate.\
+\
+Validate authentication in Python for protected operations.\
+\
+Never trust a user ID supplied by the browser without verifying the authenticated identity.\
+\
+Apply authorization at the backend and database layers.\
+\
+If the initial release intentionally supports anonymous generation, implement appropriate rate limits and abuse protection.\
+\
+\---\
+\
+\# 22. SECURITY\
+\
+Implement:\
+\
+\- Backend-only provider API keys\
+\- Secure environment configuration\
+\- Input validation\
+\- Output validation\
+\- Authentication for private records\
+\- Authorization checks\
+\- Rate limiting\
+\- Request-size limits\
+\- Provider timeouts\
+\- Safe retries\
+\- File upload validation\
+\- Safe temporary-file handling\
+\- Protected audio access\
+\- RLS where appropriate\
+\- Database grants review\
+\- Secure error messages\
+\- Dependency security checks\
+\
+Never expose Google, Bhashini, AWS, Azure or other provider credentials in frontend bundles.\
+\
+Never hardcode secrets.\
+\
+Create .env.example with placeholder values only.\
+\
+\## Voice cloning\
+\
+Voice cloning is not a core first-release requirement.\
+\
+If introduced later:\
+\
+\- Require explicit speaker consent.\
+\- Prevent impersonation and unauthorized cloning.\
+\- Review provider terms.\
+\- Protect uploaded reference audio.\
+\- Provide deletion mechanisms.\
+\- Follow applicable legal requirements.\
+\
+\---\
+\
+\# 23. PERFORMANCE\
+\
+Optimize using actual measurements.\
+\
+Review:\
+\
+\- Provider latency\
+\- Long-text processing\
+\- Audio memory usage\
+\- Temporary file management\
+\- Database queries\
+\- API request size\
+\- Frontend bundle size\
+\- Audio streaming or download behavior\
+\- Concurrency\
+\- Retry behavior\
+\
+Avoid loading large audio files unnecessarily.\
+\
+Use background jobs only when justified.\
+\
+Suggested initial performance targets must be measured against a defined test environment:\
+\
+\- Normal-size text generation success rate: at least 95%.\
+\- Audio integrity success rate: at least 95%.\
+\- No missing or duplicated chunks in long-text test cases.\
+\- Clear feedback while generation is in progress.\
+\- No sensitive credentials in browser output.\
+\
+These are proposed project acceptance targets, not existing benchmark results.\
+\
+Record actual measurements.\
+\
+\---\
+\
+\# 24. TESTING\
+\
+\## Frontend\
+\
+Test:\
+\
+\- Text input\
+\- Empty input validation\
+\- Character count\
+\- Language selection\
+\- Voice selection\
+\- Settings\
+\- Generate action\
+\- Loading state\
+\- Error state\
+\- Playback\
+\- Download\
+\- Responsive layout\
+\
+\## Backend\
+\
+Test:\
+\
+\- Text validation\
+\- Text normalization\
+\- Provider capability discovery\
+\- Voice compatibility\
+\- Settings validation\
+\- Provider success\
+\- Provider failure\
+\- Timeouts\
+\- Retries\
+\- Long-text chunking\
+\- Audio assembly\
+\- Audio validation\
+\- Usage accounting\
+\- Authorization\
+\
+\## Database\
+\
+Test:\
+\
+\- Migrations\
+\- Constraints\
+\- Foreign keys\
+\- User ownership\
+\- RLS\
+\- Database grants\
+\- Unauthorized access prevention\
+\
+\## End-to-end\
+\
+Validate:\
+\
+BROWSER\
+→ NEXT.JS\
+→ PYTHON API\
+→ TTS PROVIDER\
+→ AUDIO RESPONSE\
+→ PLAYBACK\
+→ DOWNLOAD\
+\
+Where history is implemented, also validate:\
+\
+PYTHON API\
+→ SUPABASE\
+→ USER-SCOPED HISTORY\
+→ NEXT.JS\
+\
+Use mocked providers for deterministic automated tests.\
+\
+Also execute at least one real-provider integration test when credentials and network access are available.\
+\
+Never report a mocked test as a real-provider test.\
+\
+\---\
+\
+\# 25. OBSERVABILITY\
+\
+Implement appropriate:\
+\
+\- Structured logging\
+\- Request IDs\
+\- Error codes\
+\- Provider failure logs\
+\- Generation status\
+\- Health endpoint\
+\- Backend exception tracking\
+\
+Never log API keys or unnecessary sensitive text.\
+\
+Record provider latency and generation outcomes where appropriate.\
+\
+\---\
+\
+\# 26. DEPLOYMENT\
+\
+Determine deployment based on the actual repository and available infrastructure.\
+\
+Potential arrangement:\
+\
+\- Next.js frontend: Vercel or another suitable host.\
+\- Python backend: a suitable Python-compatible host.\
+\- Database: Supabase PostgreSQL.\
+\- Audio storage: Supabase Storage where justified.\
+\
+Verify:\
+\
+\- Production environment variables\
+\- Database migrations\
+\- Backend startup\
+\- Frontend build\
+\- CORS\
+\- Provider credentials\
+\- Storage permissions\
+\- Health checks\
+\- Deployment documentation\
+\
+Do not claim production deployment without actual evidence.\
+\
+\---\
+\
+\# 27. DOCUMENTATION\
+\
+Create or update:\
+\
+1\. README.md\
+2\. docs/PROJECT_OVERVIEW\.md\
+3\. docs/ARCHITECTURE.md\
+4\. docs/RESEARCH_AND_TECHNOLOGY.md\
+5\. docs/API_DOCUMENTATION.md\
+6\. docs/DATABASE_SCHEMA.md\
+7\. docs/TTS_PROVIDER_CONFIGURATION.md\
+8\. docs/TESTING.md\
+9\. docs/DEPLOYMENT.md\
+10\. docs/TROUBLESHOOTING.md\
+\
+Documentation must describe the implemented system accurately.\
+\
+Include:\
+\
+\- Prerequisites\
+\- Installation\
+\- Environment variables\
+\- Frontend startup\
+\- Backend startup\
+\- Supabase configuration\
+\- Provider setup\
+\- Testing commands\
+\- Deployment instructions\
+\
+Do not include real credentials.\
+\
+\---\
+\
+\# 28. VALIDATION GATES\
+\
+At the end of every major phase:\
+\
+1\. Inspect changed files.\
+2\. Run relevant tests.\
+3\. Run TypeScript checks.\
+4\. Run Python checks.\
+5\. Run linting.\
+6\. Run production build.\
+7\. Verify database migrations.\
+8\. Verify API contracts.\
+9\. Verify integration.\
+10\. Review security implications.\
+\
+If a critical check fails:\
+\
+STOP\
+→ REPRODUCE\
+→ DIAGNOSE\
+→ FIX\
+→ TEST\
+→ REVALIDATE\
+\
+Do not proceed while knowingly leaving critical failures unresolved.\
+\
+\---\
+\
+\# 29. FAILURE RECOVERY\
+\
+For every failure:\
+\
+\- Capture exact error.\
+\- Reproduce it.\
+\- Identify root cause.\
+\- Inspect affected dependencies.\
+\- Implement a minimal coherent correction.\
+\- Rerun the failing test.\
+\- Run regression checks.\
+\- Record unresolved limitations.\
+\
+Never:\
+\
+\- Suppress errors to make tests pass.\
+\- Disable security.\
+\- Replace real synthesis with fake output.\
+\- Use placeholder buttons for required features.\
+\- Hide failed tests.\
+\- Claim success without evidence.\
+\
+If a provider is unavailable, isolate the failure and continue with provider-independent implementation and mocked tests.\
+\
+\---\
+\
+\# 30. STOP / ASK CONDITIONS\
+\
+Continue autonomously for reversible, low-risk decisions.\
+\
+Ask the user only when:\
+\
+\- A production credential is required.\
+\- A paid provider account or charge must be authorized.\
+\- Destructive database migration is required.\
+\- An irreversible data deletion is proposed.\
+\- A critical product requirement conflicts.\
+\- A major architecture choice cannot be safely inferred.\
+\- A legal or licensing issue prevents the intended implementation.\
+\
+Do not ask the user to provide credentials in source code or chat when secure environment configuration is available.\
+\
+Do not ask unnecessary questions about implementation details that can be reasonably determined from the repository.\
+\
+\---\
+\
+\# 31. FINAL FORENSIC AUDIT\
+\
+Before declaring completion, independently verify:\
+\
+\## Product\
+\
+\- Text input works.\
+\- Validation works.\
+\- Language selection works.\
+\- Voice selection works.\
+\- Supported speech settings work.\
+\- Audio generation works.\
+\- Playback works.\
+\- Download works.\
+\
+\## TTS\
+\
+\- Real provider integration exists.\
+\- Provider errors are handled.\
+\- Unsupported settings are rejected or clearly disclosed.\
+\- Long-text behavior is verified if implemented.\
+\- Output audio is valid.\
+\
+\## Frontend\
+\
+\- Responsive interface.\
+\- Functional controls.\
+\- Correct API integration.\
+\- Loading and error states.\
+\- TypeScript validation.\
+\- Accessibility.\
+\
+\## Python\
+\
+\- Correct API behavior.\
+\- Input validation.\
+\- Provider abstraction.\
+\- Secure configuration.\
+\- Structured errors.\
+\- Tests.\
+\
+\## Supabase\
+\
+\- Migrations.\
+\- Relationships.\
+\- Constraints.\
+\- Indexes.\
+\- RLS and grants where applicable.\
+\- Data integrity.\
+\
+\## Security\
+\
+\- Provider keys remain backend-only.\
+\- Private records are protected.\
+\- Unauthorized access is blocked.\
+\- Uploaded files are validated.\
+\- No secrets are committed.\
+\
+\## Integration\
+\
+Verify the complete critical workflow from browser to provider and back.\
+\
+\## Documentation\
+\
+\- Setup is reproducible.\
+\- Configuration is documented.\
+\- Commands are correct.\
+\- Known limitations are disclosed.\
+\
+\---\
+\
+\# 32. DEFINITION OF DONE\
+\
+A feature is complete only when:\
+\
+IMPLEMENTED\
+\+ INTEGRATED\
+\+ TESTED\
+\+ VERIFIED\
+\
+\## P0 completion conditions\
+\
+\- Functional text editor.\
+\- Text validation.\
+\- Language and voice selection.\
+\- Supported speech customization.\
+\- At least one actual TTS provider integration.\
+\- Successful audio generation.\
+\- Functional audio playback.\
+\- MP3 download.\
+\- Secure provider credentials.\
+\- Critical workflow tests passing.\
+\
+\## P1 completion conditions\
+\
+\- Long-text handling.\
+\- Generation history where applicable.\
+\- Saved voice presets.\
+\- User-scoped data protection where authentication is implemented.\
+\- Reliable error handling.\
+\
+P2 and P3 features must not be misrepresented as completed if deferred.\
+\
+\---\
+\
+\# 33. REQUIREMENT EVIDENCE MATRIX\
+\
+Produce a final table:\
+\
+\| Requirement | Priority | Implementation file/module | Validation | Evidence | Result |\
+\|---|---|---|---|---|---|\
+\| Text input | P0 | Actual path | UI test | Actual result | PASS/FAIL |\
+\| Text validation | P0 | Actual path | Unit test | Actual result | PASS/FAIL |\
+\| Language selection | P0 | Actual path | Integration test | Actual result | PASS/FAIL |\
+\| Voice selection | P0 | Actual path | Integration test | Actual result | PASS/FAIL |\
+\| Speech customization | P0 | Actual path | Unit/integration | Actual result | PASS/FAIL |\
+\| TTS generation | P0 | Actual path | Real provider test | Actual result | PASS/FAIL |\
+\| Audio playback | P0 | Actual path | Browser test | Actual result | PASS/FAIL |\
+\| Audio download | P0 | Actual path | File validation | Actual result | PASS/FAIL |\
+\| Long-text processing | P1 | Actual path | Chunking test | Actual result | PASS/FAIL |\
+\| Generation history | P1 | Actual path | Database test | Actual result | PASS/FAIL |\
+\| Security | P0 | Actual path | Security test | Actual result | PASS/FAIL |\
+\
+Add rows for every implemented and required feature.\
+\
+Every P0 and P1 requirement must have evidence.\
+\
+Do not fabricate evidence.\
+\
+\---\
+\
+\# 34. FINAL REPORT\
+\
+When implementation and verification are complete, provide:\
+\
+\## A. COMPLETED\
+\
+List features actually implemented.\
+\
+\## B. CHANGED FILES\
+\
+List important files and explain their changes.\
+\
+\## C. ARCHITECTURE\
+\
+Describe the actual frontend, backend, database and provider arrangement.\
+\
+\## D. TTS PROVIDER\
+\
+Identify the actual provider integrations and their tested capabilities.\
+\
+Distinguish between:\
+\
+\- Implemented\
+\- Configured\
+\- Tested\
+\- Mocked\
+\- Not available\
+\
+\## E. DATABASE\
+\
+Report migrations, tables, constraints and security policies.\
+\
+\## F. SECURITY\
+\
+Report verified security controls and remaining risks.\
+\
+\## G. TEST RESULTS\
+\
+Provide exact commands and actual results.\
+\
+\## H. PERFORMANCE\
+\
+Report measured results only.\
+\
+\## I. DEPLOYMENT\
+\
+Report deployment readiness and any outstanding configuration.\
+\
+\## J. REMAINING WORK\
+\
+List genuinely incomplete features.\
+\
+\## K. KNOWN RISKS\
+\
+Explain unresolved technical, provider, licensing or operational risks.\
+\
+\## L. COMMANDS\
+\
+Provide exact commands for:\
+\
+\- Frontend installation\
+\- Backend installation\
+\- Frontend startup\
+\- Backend startup\
+\- Database migrations\
+\- Testing\
+\- Production build\
+\
+\## M. REQUIREMENT EVIDENCE\
+\
+Include the completed evidence matrix.\
+\
+\## N. FINAL STATUS\
+\
+Choose exactly one:\
+\
+\- COMPLETE — All required P0/P1 requirements verified.\
+\- PARTIALLY COMPLETE — Some required features or evidence remain.\
+\- BLOCKED — A critical external dependency or unresolved decision prevents completion.\
+\
+Never declare COMPLETE merely because the application starts.\
+\
+\---\
+\
+\# FINAL EXECUTION DIRECTIVE\
+\
+You are authorized to inspect and modify the project repository within the available environment.\
+\
+Your operating loop is:\
+\
+RECONSTRUCT\
+→ AUDIT\
+→ UNDERSTAND\
+→ GAP ANALYSIS\
+→ ARCHITECT\
+→ PLAN\
+→ IMPLEMENT\
+→ INTEGRATE\
+→ TEST\
+→ DEBUG\
+→ HARDEN\
+→ DOCUMENT\
+→ VERIFY\
+→ REPORT\
+\
+Start by inspecting the actual repository.\
+\
+Then execute the implementation in dependency order.\
+\
+Preserve working functionality.\
+\
+Use Next.js + TypeScript for the frontend, Python for authoritative backend logic and Supabase PostgreSQL as the mandatory primary database.\
+\
+Use real TTS integration rather than simulated audio.\
+\
+Prioritize reliable text-to-speech generation, multilingual support, voice selection, speech customization, playback and downloading.\
+\
+Do not stop at planning.\
+\
+Do not invent completed work.\
+\
+Do not conceal failures.\
+\
+Do not declare completion without evidence.\
+\
+\*\*BEGIN REPOSITORY AUDIT AND AUTONOMOUS IMPLEMENTATION NOW.\*\*\
+\
+\# END OF EXECUTION COMMAND\
+
+**Important implementation guidance:** The first release should prioritize one fully working TTS provider and a complete text-to-audio workflow. Add Bhashini or another Indian-language provider after verifying its actual Telugu voice quality and API access. This will give the project a reliable foundation without making the first implementation unnecessarily complex.
+

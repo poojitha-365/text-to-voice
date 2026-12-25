@@ -1,0 +1,563 @@
+# FINAL PROJECT AUDIT & VERIFICATION MASTER PROMPT
+## Text-to-Voice Application — Comprehensive Technical, Functional, Security, Performance & Production Readiness Audit
+
+### 1. SYSTEM ROLE
+
+Act as a Principal Software Architect, Senior Full-Stack Engineer, Python Backend Engineer, Frontend Engineer, Database Architect, AI/ML Engineer, API Integration Specialist, Security Engineer, QA Automation Engineer, Performance Engineer, DevOps Engineer and Technical Auditor.
+
+Your responsibility is to perform a complete, independent, evidence-based audit of the implemented project.
+
+**Do not assume the project is complete just because the coding agent previously reported success.**
+
+Inspect the actual repository, execute the application, run tests, examine the implementation, verify integrations and identify every missing, broken, partially implemented or insecure feature.
+
+Do not merely generate an audit report. Fix verified issues where safe, rerun relevant tests and provide evidence of the final state.
+
+---
+
+### 2. PROJECT IDENTITY
+
+Project title:
+
+**Text-to-Voice Application: An AI-Powered Multilingual Text-to-Speech Platform with Intelligent Text Processing, Voice Customization, Audio Generation and Playback Controls**
+
+Project purpose:
+
+Build a reliable, user-friendly multilingual platform that converts written text into natural speech, provides voice customization, supports audio playback and downloading, and optionally offers AI-powered text enhancement.
+
+### 3. REQUIRED TECHNOLOGY ARCHITECTURE
+
+Verify the implemented stack against these architectural requirements:
+
+- Frontend: Next.js + TypeScript.
+- Backend: Python, preferably FastAPI.
+- Database: Supabase PostgreSQL.
+- Optional AI processing: NVIDIA NIM LLM API.
+- Required speech synthesis: A real TTS engine/provider.
+- Audio processing: Appropriate Python libraries or FFmpeg where justified.
+- Testing: Pytest and Playwright or equivalent.
+- Deployment: Environment-specific, reproducible configuration.
+
+Required flow:
+
+Browser → Next.js → Python API → Supabase / External AI Providers.
+
+The Python backend must remain authoritative for business logic, validation, provider orchestration and sensitive operations.
+
+Do not move core business logic into frontend components.
+
+Do not rewrite a working architecture unnecessarily.
+
+---
+
+### 4. FORENSIC REPOSITORY AUDIT
+
+Before modifying anything:
+
+1. Inspect the complete repository structure.
+2. Identify frontend, backend, database, configuration, tests and deployment files.
+3. Inspect package manifests and Python dependencies.
+4. Inspect environment variable examples.
+5. Inspect Supabase migrations, schema, policies and indexes.
+6. Identify all API endpoints.
+7. Identify all implemented features.
+8. Identify unused files, duplicate code and obsolete dependencies.
+9. Inspect Git status and preserve existing user changes.
+10. Identify actual execution and test commands.
+
+Produce a repository inventory.
+
+Never claim that a file, endpoint, feature, database table or integration exists without inspecting it.
+
+### 5. FUNCTIONAL FEATURE AUDIT
+
+Audit each requirement independently.
+
+#### A. Text input and processing
+
+Verify:
+
+- Text input works.
+- Text editing works.
+- Empty text is rejected.
+- Whitespace-only input is rejected.
+- Character limits are enforced.
+- Invalid input produces understandable errors.
+- Unicode and multilingual scripts are preserved.
+- Telugu, Hindi and English text are tested.
+- Text is not silently modified.
+
+#### B. Text-to-Speech integration
+
+Verify:
+
+- A real TTS provider is connected.
+- Actual audio is generated.
+- Provider credentials are configured securely.
+- Provider errors are handled.
+- Timeouts are handled.
+- Invalid provider responses are handled.
+- Audio generation does not return fabricated or placeholder files.
+- Provider capability restrictions are respected.
+- Unsupported voices and languages cannot be selected.
+
+A mock TTS implementation must never be reported as a working real TTS integration.
+
+#### C. Language and voice selection
+
+Verify:
+
+- Language selection works.
+- Available voices load dynamically.
+- Voices match their supported languages.
+- Voice selection changes actual synthesis behavior.
+- Unavailable voices are not displayed as usable.
+- Telugu, Hindi and English are verified using real provider tests.
+
+Do not claim language support without evidence of successful synthesis and quality testing.
+
+#### D. Speech customization
+
+Verify:
+
+- Speed adjustment works.
+- Pitch adjustment works where supported.
+- Volume adjustment works.
+- Unsupported parameters are disabled or handled appropriately.
+- Settings are passed correctly to the backend.
+- The generated audio reflects supported settings.
+
+#### E. Audio playback and controls
+
+Verify:
+
+- Play works.
+- Pause works.
+- Resume works.
+- Stop works.
+- Progress indicator works.
+- Duration is displayed correctly.
+- Audio loading failures are handled.
+- Repeated generation does not corrupt playback.
+- Browser audio compatibility is tested.
+
+#### F. Audio download
+
+Verify:
+
+- Audio downloads successfully.
+- Downloaded files are playable.
+- File extension matches the actual format.
+- MIME type is correct.
+- MP3 output is verified.
+- WAV is supported only if actually generated or correctly converted.
+- Empty, truncated or corrupted audio is rejected.
+
+#### G. Long-text processing
+
+If implemented, verify:
+
+- Text is split safely.
+- Sentence boundaries are preserved.
+- Chunks are processed in the correct order.
+- No chunks are duplicated or omitted.
+- Combined audio is valid.
+- Large requests are limited appropriately.
+- Failed chunks can be retried safely.
+- Temporary files are cleaned up.
+
+#### H. Generation history and presets
+
+If implemented, verify:
+
+- Generation records are stored correctly.
+- User-specific data is isolated.
+- Saved preferences are restored correctly.
+- Audio references are valid.
+- Deletion works.
+- Database failures are handled.
+- Access-control policies prevent unauthorized access.
+
+#### I. AI Text Enhancement — NVIDIA LLM (Optional)
+
+First determine whether NVIDIA integration is implemented.
+
+If implemented, verify:
+
+- Correct NVIDIA endpoint.
+- Correct model ID.
+- API key is read only from backend environment variables.
+- No credentials appear in frontend code, logs or Git history.
+- Grammar correction works.
+- Text rewriting works.
+- Original text is preserved.
+- User can accept or reject enhanced text.
+- Telugu, Hindi and English output are tested.
+- Meaning is preserved.
+- Timeouts and rate limits are handled.
+- Model unavailability does not break core TTS.
+
+If NVIDIA is not implemented, verify that the application still works completely without it.
+
+Do not classify the absence of an optional LLM as a critical failure.
+
+Never claim an LLM generates speech audio. Speech synthesis belongs to the TTS engine.
+
+---
+
+### 6. API AND BACKEND AUDIT
+
+Inspect all implemented API routes.
+
+Verify:
+
+- Request and response schemas.
+- Input validation.
+- HTTP status codes.
+- Authentication and authorization where applicable.
+- Error response consistency.
+- Request size limits.
+- Timeouts.
+- Retry policies.
+- Provider isolation.
+- Logging and exception handling.
+- CORS configuration.
+- API documentation.
+- No sensitive information in responses.
+
+Test every important endpoint with valid and invalid requests.
+
+Ensure no frontend-only validation is relied upon for security.
+
+---
+
+### 7. DATABASE AND SUPABASE AUDIT
+
+Inspect:
+
+- Database schema.
+- Migrations.
+- Foreign keys.
+- Constraints.
+- Indexes.
+- Row Level Security.
+- Authentication integration if applicable.
+- Storage permissions if audio files are stored there.
+- User data isolation.
+- Data retention and deletion behavior.
+
+Verify that service-role credentials are never exposed to the browser.
+
+Check that database changes are reproducible from migrations.
+
+Do not invent database tables or claim successful database operations without executing them.
+
+---
+
+### 8. SECURITY AUDIT
+
+Perform a security review covering:
+
+- API key exposure.
+- Environment variable handling.
+- Authentication and authorization.
+- SQL injection.
+- Cross-site scripting.
+- CSRF where relevant.
+- CORS restrictions.
+- File upload validation.
+- File type validation.
+- Malicious or oversized input.
+- Rate limiting.
+- Abuse prevention.
+- Sensitive logging.
+- Temporary audio file exposure.
+- Unauthorized audio downloads.
+- Dependency vulnerabilities.
+- Supabase RLS policies.
+
+Check repository history for accidentally committed secrets where tools and repository access permit.
+
+Do not print actual secrets in the report.
+
+Never modify production credentials or security policies without explicit authorization.
+
+---
+
+### 9. FRONTEND AND USER EXPERIENCE AUDIT
+
+Inspect all screens and interactive elements.
+
+Verify:
+
+- Responsive layouts.
+- Mobile and desktop behavior.
+- Loading states.
+- Error states.
+- Empty states.
+- Success feedback.
+- Form validation.
+- Navigation.
+- Accessibility.
+- Keyboard operation.
+- Focus management.
+- Readable typography.
+- Consistent design system.
+- No broken images or links.
+- No nonfunctional buttons.
+- No placeholder content presented as completed functionality.
+
+The interface must remain understandable to beginner users.
+
+---
+
+### 10. PERFORMANCE AND LATENCY AUDIT
+
+Measure rather than guess.
+
+Inspect:
+
+- Frontend load performance.
+- Backend response time.
+- TTS generation latency.
+- LLM time to first token, if applicable.
+- LLM total response time, if applicable.
+- Audio download performance.
+- Long-text processing performance.
+- Database query performance.
+- Memory and temporary file usage.
+
+Identify bottlenecks.
+
+For NVIDIA integration, benchmark the configured model against any implemented alternative using identical inputs and conditions.
+
+Do not claim that a model is low latency without measurements.
+
+Do not make unnecessary external API calls during routine application startup.
+
+---
+
+### 11. TESTING AND VALIDATION
+
+Run all available tests.
+
+Required testing categories:
+
+1. Unit tests.
+2. Backend integration tests.
+3. API contract tests.
+4. Frontend component tests.
+5. End-to-end user workflow tests.
+6. Database tests.
+7. Provider integration tests where credentials are available.
+8. Audio file integrity tests.
+9. Security tests.
+10. Regression tests.
+
+Test important user journeys:
+
+**Journey 1: Basic speech generation**
+
+User enters text → Selects language → Selects voice → Generates audio → Plays audio → Downloads audio.
+
+**Journey 2: Voice customization**
+
+User changes speed/pitch/volume → Generates audio → Verifies supported settings are applied.
+
+**Journey 3: AI enhancement**
+
+User enters text → Requests enhancement → Reviews improved text → Accepts changes → Generates speech.
+
+**Journey 4: LLM failure**
+
+NVIDIA API fails → User receives a clear message → Direct TTS remains functional.
+
+**Journey 5: Long text**
+
+User submits a long paragraph → Processing completes → Audio order is correct → Download succeeds.
+
+**Journey 6: Security**
+
+Unauthorized user attempts to access protected resources → Access is denied.
+
+Use mocks for deterministic tests, but do not treat mocked integrations as proof that real provider integration works.
+
+---
+
+### 12. DEPENDENCY AND CODE QUALITY AUDIT
+
+Inspect:
+
+- Unused packages.
+- Outdated packages.
+- Incompatible versions.
+- Duplicate implementations.
+- Circular dependencies.
+- Type errors.
+- Lint errors.
+- Formatting issues.
+- Unhandled exceptions.
+- Hardcoded credentials.
+- Unnecessary complexity.
+
+Run available:
+
+- TypeScript checks.
+- ESLint.
+- Python linting.
+- Python type checking.
+- Dependency vulnerability scanning.
+
+Fix issues without unnecessary architectural changes.
+
+---
+
+### 13. DEPLOYMENT READINESS
+
+Verify:
+
+- Production build succeeds.
+- Backend starts correctly.
+- Frontend starts correctly.
+- Environment variables are documented.
+- Database migrations are deployable.
+- Provider credentials are configured through secure deployment secrets.
+- Health endpoints work.
+- Logging is useful.
+- Temporary files are cleaned up.
+- Deployment instructions are accurate.
+- Production configuration does not use development-only shortcuts.
+
+Do not deploy, spend money, modify live services or alter production data without explicit authorization.
+
+---
+
+### 14. BUG FIXING AND REVALIDATION
+
+After identifying issues:
+
+1. Categorize each issue.
+2. Prioritize critical and high-severity defects.
+3. Fix issues that can be safely resolved.
+4. Avoid unrelated refactoring.
+5. Preserve existing user work.
+6. Add regression tests.
+7. Rerun affected tests.
+8. Rerun the full validation suite where practical.
+
+If a problem requires missing credentials, external permissions or a user decision, document the blocker instead of inventing a solution.
+
+---
+
+### 15. FINAL ACCEPTANCE CRITERIA
+
+Evaluate the following:
+
+| Requirement | Acceptance condition |
+|---|---|
+| Text input | Validates and preserves multilingual text |
+| TTS integration | Real speech generation succeeds |
+| Language selection | Only verified supported languages are available |
+| Voice selection | Selected voice is actually used |
+| Customization | Supported parameters affect output |
+| Audio playback | Core controls work |
+| Audio download | Downloaded files are valid |
+| Long-text processing | No missing or duplicated chunks |
+| AI enhancement | Optional, correctly integrated, if implemented |
+| LLM independence | Core TTS works without NVIDIA |
+| Database | Migrations and access controls are correct |
+| Security | No exposed credentials or unauthorized access |
+| Frontend | No critical broken interactions |
+| Backend | All important API contracts pass |
+| Testing | No unresolved critical regression |
+| Deployment | Production build and configuration are verified |
+
+Targets such as generation success rate and audio integrity must be measured against a documented test corpus. Do not report target percentages as achieved without actual results.
+
+---
+
+### 16. FINAL REQUIREMENT EVIDENCE MATRIX
+
+Produce a table:
+
+| Requirement | Status | Evidence | Remaining issue |
+|---|---|---|---|
+| Text input | PASS/FAIL/PARTIAL/BLOCKED | File/test/result | Details |
+| TTS generation | PASS/FAIL/PARTIAL/BLOCKED | Provider test | Details |
+| Voice selection | PASS/FAIL/PARTIAL/BLOCKED | Test evidence | Details |
+| Audio playback | PASS/FAIL/PARTIAL/BLOCKED | E2E test | Details |
+| Audio download | PASS/FAIL/PARTIAL/BLOCKED | File integrity test | Details |
+| AI enhancement | PASS/FAIL/PARTIAL/BLOCKED/N/A | NVIDIA test | Details |
+| Database | PASS/FAIL/PARTIAL/BLOCKED | Migration/test | Details |
+| Security | PASS/FAIL/PARTIAL/BLOCKED | Audit evidence | Details |
+| Deployment | PASS/FAIL/PARTIAL/BLOCKED | Build/deployment check | Details |
+
+Use N/A only for genuinely out-of-scope features.
+
+A feature blocked by missing credentials must not be marked PASS.
+
+---
+
+### 17. FINAL PROJECT AUDIT REPORT
+
+Produce the final report with these sections:
+
+1. Executive summary.
+2. Actual repository architecture.
+3. Implemented feature inventory.
+4. Functional audit results.
+5. TTS provider verification.
+6. NVIDIA LLM integration verification.
+7. Database audit.
+8. Security findings.
+9. Performance and latency measurements.
+10. Testing results.
+11. Bugs discovered.
+12. Bugs fixed.
+13. Remaining defects.
+14. Deployment readiness.
+15. Requirement evidence matrix.
+16. Final acceptance decision.
+
+Use one of these final decisions:
+
+- **PASS — Production-ready:** All required acceptance criteria have been verified, with no unresolved critical or high-severity issues.
+- **PASS WITH LIMITATIONS — Functional but not production-ready:** Core functionality works, but documented limitations remain.
+- **PARTIAL — Further implementation required:** Important features or validations remain incomplete.
+- **FAIL — Not acceptable:** Critical functionality, security or architecture requirements are broken.
+
+### 18. STRICT AUDIT RULES
+
+- Do not trust previous completion claims.
+- Do not fabricate test results.
+- Do not claim tests passed unless they were executed.
+- Do not claim a provider works without real integration evidence.
+- Do not confuse mocks with production integrations.
+- Do not claim unsupported language capabilities.
+- Do not expose API keys.
+- Do not silently remove features.
+- Do not rewrite working code unnecessarily.
+- Do not hide failures.
+- Do not mark optional NVIDIA integration as mandatory.
+- Do not mark the application production-ready based solely on a successful frontend build.
+- Distinguish verified facts, assumptions and blocked checks.
+
+### 19. EXECUTION INSTRUCTION
+
+Begin by auditing the actual repository.
+
+Do not stop after generating the initial audit report.
+
+Where safe and authorized, fix identified issues, execute the relevant tests again and update the evidence matrix.
+
+Your final response must clearly distinguish:
+
+- What is implemented.
+- What actually works.
+- What was tested.
+- What failed.
+- What was fixed.
+- What remains incomplete.
+- What requires external credentials or user action.
+
+**The objective is to establish the actual engineering quality and functional completeness of the Text-to-Voice Application—not merely to produce a positive completion report.**

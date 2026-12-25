@@ -1,0 +1,528 @@
+# Text-to-Voice Application
+## Product Requirements Document (PRD)
+
+**Document Name:** Text_to_Voice_Application_PRD.md  
+**Version:** 1.0  
+**Status:** Proposed  
+**Date:** December 25, 2026  
+**Product Type:** AI-Powered Multilingual Text-to-Speech Web Application
+
+---
+
+# 1. Executive Summary
+
+The Text-to-Voice Application is a web-based platform that converts written text into natural-sounding speech. It allows users to enter text, select a language and voice, customize speech settings, generate audio, listen to the generated speech, and download the audio file.
+
+The platform is intended for students, teachers, content creators, professionals, accessibility users, and individuals who prefer listening to written content.
+
+The initial target languages are:
+- English
+- Hindi
+- Telugu
+
+Actual language availability depends on the selected TTS provider and must be verified before implementation.
+
+The application will use a dedicated Text-to-Speech engine for audio generation. Optional Large Language Model (LLM) integration may provide grammar correction, text simplification, and narration enhancement. However, LLM integration must not be mandatory for core speech generation.
+
+# 2. Product Vision
+
+To develop a user-friendly, intelligent, and multilingual Text-to-Voice platform that transforms written content into high-quality speech through flexible voice selection, speech customization, and reliable audio generation.
+
+### Product Objectives
+
+1. Simplify the conversion of written text into speech.
+2. Support multiple verified languages.
+3. Provide different voice options.
+4. Allow users to customize speech settings.
+5. Generate downloadable audio files.
+6. Provide smooth audio playback controls.
+7. Improve accessibility and learning experiences.
+8. Build an extensible architecture for future AI-powered features.
+
+# 3. Problem Statement
+
+Many users find it difficult to consume large amounts of written information because of time limitations, accessibility requirements, reading difficulties, or personal preferences.
+
+Existing text-to-speech solutions may have limitations involving:
+- Restricted language availability.
+- Limited voice customization.
+- Unnatural pronunciation.
+- Text-length restrictions.
+- Limited audio download options.
+- Lack of intelligent text preparation.
+
+The proposed application addresses these problems through a centralized platform that provides text processing, speech generation, voice customization, playback, and audio downloading.
+
+# 4. Target Audience
+
+| User Category | Requirements |
+|---|---|
+| Students | Convert study materials into audio |
+| Teachers | Create spoken educational content |
+| Content Creators | Generate narration for content |
+| Professionals | Listen to documents and written information |
+| Accessibility Users | Access written content through audio |
+| General Users | Convert everyday text into speech |
+
+# 5. Project Scope
+
+## 5.1 Core Features — MVP
+
+### Feature 1: Text Input and Processing Interface
+
+Users should be able to:
+- Enter text manually.
+- Paste text from external sources.
+- Edit existing text.
+- Clear the text editor.
+- View character count.
+- Validate empty input.
+- Receive input-length warnings.
+
+### Feature 2: Text-to-Speech Integration
+
+The application should:
+- Integrate a real TTS provider.
+- Convert submitted text into audio.
+- Validate requests before generation.
+- Handle provider errors.
+- Display generation progress.
+- Return usable audio output.
+
+Potential providers:
+- Google Cloud Text-to-Speech.
+- Microsoft Azure AI Speech.
+- Bhashini.
+- Amazon Polly.
+
+Provider selection must be based on verified language support, voice quality, pricing, latency, and output formats.
+
+### Feature 3: Voice Selection
+
+Users should be able to:
+- View available voices.
+- Select a compatible voice.
+- Choose voices according to available provider metadata.
+- Change voices before generation.
+
+The application must not display unsupported or fabricated voice options.
+
+### Feature 4: Speech Customization
+
+Where supported by the selected provider, users should be able to customize:
+- Speaking speed.
+- Pitch.
+- Volume.
+- Output format.
+- Speech style.
+
+Only settings supported by the selected voice should be displayed.
+
+### Feature 5: Audio Playback
+
+The application should provide:
+- Play.
+- Pause.
+- Resume.
+- Stop.
+- Playback progress.
+- Audio duration.
+- Seek controls where supported.
+
+### Feature 6: Audio Download
+
+Users should be able to:
+- Download generated audio.
+- Receive a properly named audio file.
+- Download the actual supported format.
+- Access the generated audio after successful validation.
+
+MP3 and WAV should be offered only when genuinely supported or correctly converted.
+
+# 6. Advanced Features
+
+## 6.1 Long Text Processing
+
+- Split large text into manageable sections.
+- Preserve sentence and paragraph order.
+- Process sections individually.
+- Combine generated audio segments where supported.
+- Handle partial generation failures.
+- Prevent missing or duplicated text segments.
+
+**Priority:** P1
+
+## 6.2 Generation History
+
+- Maintain previous generation records.
+- Display language and voice information.
+- Display generation dates.
+- Allow users to access previous audio.
+- Allow users to delete their own records.
+
+**Priority:** P1
+
+## 6.3 AI Text Enhancement
+
+Optional LLM-powered capabilities:
+
+- Grammar correction.
+- Spelling correction.
+- Punctuation improvement.
+- Sentence simplification.
+- Abbreviation expansion.
+- Narration-friendly formatting.
+
+Users must preview and approve enhanced text before using it for speech generation.
+
+**Important:** AI text enhancement must remain optional. Core TTS functionality must work without an LLM API key.
+
+# 7. Functional Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-01 | Text input and editing | P0 |
+| FR-02 | Character count and validation | P0 |
+| FR-03 | Language selection | P0 |
+| FR-04 | Compatible voice selection | P0 |
+| FR-05 | TTS provider integration | P0 |
+| FR-06 | Speech customization | P0 |
+| FR-07 | Audio generation | P0 |
+| FR-08 | Audio playback controls | P0 |
+| FR-09 | Audio download | P0 |
+| FR-10 | Long-text processing | P1 |
+| FR-11 | Generation history | P1 |
+| FR-12 | AI text enhancement | P2 |
+| FR-13 | Additional TTS providers | P2 |
+| FR-14 | Offline speech generation | P3 |
+
+# 8. Non-Functional Requirements
+
+## 8.1 Performance
+- Maintain a responsive interface.
+- Display generation progress.
+- Use appropriate API timeouts.
+- Measure generation latency.
+- Avoid unnecessary repeated API calls.
+
+## 8.2 Reliability
+- Validate provider responses.
+- Handle API failures.
+- Handle network interruptions.
+- Prevent incomplete audio from being reported as successful.
+- Implement safe retries where appropriate.
+
+## 8.3 Security
+- Store API keys on the backend.
+- Never expose API credentials in frontend code.
+- Validate incoming requests.
+- Apply appropriate authentication and authorization.
+- Implement rate limiting.
+- Protect user-generated audio.
+- Use secure environment variables.
+
+## 8.4 Usability
+- Provide a simple interface.
+- Support desktop and mobile layouts.
+- Provide clear error messages.
+- Use accessible controls.
+- Provide keyboard navigation.
+
+## 8.5 Maintainability
+- Use modular architecture.
+- Separate frontend and backend responsibilities.
+- Implement reusable provider integrations.
+- Maintain automated tests.
+- Document installation and configuration.
+
+# 9. Recommended Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | Next.js |
+| Programming Language | TypeScript |
+| Backend | Python |
+| Backend Framework | FastAPI |
+| Database | Supabase PostgreSQL |
+| Authentication | Supabase Auth, if required |
+| File Storage | Supabase Storage, if persistent storage is required |
+| TTS Engine | Verified external TTS provider |
+| Optional LLM | NVIDIA API |
+| API Communication | REST API |
+| Backend Testing | Pytest |
+| Frontend Testing | Playwright |
+| Version Control | Git and GitHub |
+
+# 10. System Architecture
+
+### Application Flow
+
+Browser → Next.js Frontend → Python FastAPI Backend → TTS Provider → Generated Audio → Frontend Audio Player
+
+Supabase PostgreSQL will store user-related information, generation metadata, and preferences where required.
+
+### Architecture Responsibilities
+
+**Frontend — Next.js**
+- User interface.
+- Text input.
+- Voice selection.
+- Speech customization.
+- Audio playback.
+- Download interface.
+
+**Backend — Python FastAPI**
+- Request validation.
+- Text processing.
+- TTS provider integration.
+- Audio generation orchestration.
+- Audio validation.
+- Error handling.
+- Optional LLM integration.
+
+**Database — Supabase**
+- User profiles.
+- Generation history.
+- Voice preferences.
+- Usage records.
+
+The Python backend remains authoritative for business logic and provider integrations.
+
+# 11. Proposed API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/v1/health` | Backend health check |
+| GET | `/api/v1/tts/languages` | Get supported languages |
+| GET | `/api/v1/tts/voices` | Get available voices |
+| GET | `/api/v1/tts/providers/capabilities` | Get provider capabilities |
+| POST | `/api/v1/tts/generate` | Generate speech |
+| POST | `/api/v1/ai/enhance-text` | Optional AI text enhancement |
+| GET | `/api/v1/tts/generations` | Retrieve generation history |
+| GET | `/api/v1/tts/generations/{id}` | Retrieve generation details |
+| DELETE | `/api/v1/tts/generations/{id}` | Delete a generation |
+
+These are proposed endpoints. Final routes should be aligned with the existing repository and implementation decisions.
+
+# 12. Database Design
+
+Potential database tables:
+
+### Table 1: profiles
+- id
+- display_name
+- created_at
+- updated_at
+
+### Table 2: generations
+- id
+- user_id
+- language_code
+- voice_id
+- provider
+- output_format
+- status
+- audio_storage_path
+- text_length
+- created_at
+- completed_at
+
+### Table 3: voice_preferences
+- id
+- user_id
+- language_code
+- voice_id
+- speech_settings
+- updated_at
+
+### Table 4: usage_records
+- id
+- user_id
+- provider
+- operation
+- character_count
+- status
+- created_at
+
+Create only tables required by the implemented scope. Enable Row Level Security (RLS) for user-specific records.
+
+# 13. API Key Requirements
+
+## Mandatory
+
+A real TTS engine/provider is required for actual speech synthesis. Its authentication method depends on the selected provider.
+
+## Optional
+
+An LLM API key is required only if optional AI text enhancement is implemented using a hosted LLM.
+
+NVIDIA may be evaluated for:
+- Grammar correction.
+- Text simplification.
+- Narration preparation.
+- Punctuation improvement.
+
+The application must not depend on NVIDIA or any other LLM to perform core TTS operations.
+
+# 14. Acceptance Criteria
+
+The MVP is accepted when:
+
+1. Users can enter, paste, edit, and clear text.
+2. Empty text is rejected.
+3. Character count updates correctly.
+4. Only verified languages are displayed.
+5. Compatible voices are available for selection.
+6. Speech customization controls work as documented.
+7. A real TTS provider generates audio.
+8. Generated audio passes integrity validation.
+9. Users can play and pause audio.
+10. Users can resume and stop playback.
+11. Users can download the generated audio.
+12. Invalid requests produce understandable errors.
+13. Provider failures do not crash the application.
+14. API keys are never exposed to the frontend.
+15. Core TTS works without an LLM API key.
+
+### Proposed Quality Targets
+
+| Metric | Target |
+|---|---|
+| Successful generation rate | ≥95% on a defined normal-condition test corpus |
+| Audio integrity validation | ≥95% of successful provider responses |
+| Core TTS independence from LLM | 100% of core workflow tests pass without LLM |
+| Frontend secret exposure | Zero provider secrets exposed |
+| Long-text chunk ordering | No missing or duplicated chunks in deterministic tests |
+
+These targets must be verified through actual tests rather than assumed.
+
+# 15. Testing Strategy
+
+### Unit Testing
+- Input validation.
+- Character count.
+- Language validation.
+- Voice compatibility.
+- Speech setting validation.
+- Text chunking.
+- Provider adapter behavior.
+
+### Integration Testing
+- Frontend-to-backend communication.
+- Backend-to-TTS provider integration.
+- Audio response validation.
+- Supabase database operations.
+- Authentication and authorization where implemented.
+
+### End-to-End Testing
+- Enter text.
+- Select language.
+- Select voice.
+- Customize speech.
+- Generate audio.
+- Play generated audio.
+- Download audio.
+
+### Security Testing
+- API key protection.
+- Input validation.
+- Unauthorized access.
+- Supabase RLS.
+- Rate limiting.
+- Audio access controls.
+
+# 16. Risks and Mitigation
+
+| Risk | Mitigation |
+|---|---|
+| Telugu voice availability is limited | Evaluate Indian-language TTS providers such as Bhashini |
+| Provider API limits | Implement validation and chunking |
+| High generation latency | Benchmark providers and optimize requests |
+| Unexpected API costs | Track usage and configure limits |
+| Audio generation failures | Implement safe retries and clear errors |
+| Poor pronunciation | Test representative language samples |
+| LLM changes original meaning | Require preview and user approval |
+| Credential exposure | Keep credentials backend-only |
+
+# 17. Implementation Roadmap
+
+### Phase 1 — Research and Planning
+- Inspect the project repository.
+- Compare TTS providers.
+- Verify language support.
+- Finalize architecture.
+- Define API contracts.
+
+### Phase 2 — Core Development
+- Build the frontend.
+- Build FastAPI backend.
+- Integrate one real TTS provider.
+- Implement text input and validation.
+- Implement voice selection.
+- Implement speech customization.
+- Implement audio generation.
+
+### Phase 3 — Audio Features
+- Implement playback.
+- Implement download.
+- Implement audio validation.
+- Add error handling.
+
+### Phase 4 — Database and Advanced Features
+- Implement Supabase integration where required.
+- Add generation history.
+- Add long-text processing.
+- Add user preferences.
+
+### Phase 5 — Optional AI Integration
+- Integrate an LLM for text enhancement.
+- Test output quality.
+- Implement fallback behavior.
+- Ensure TTS works independently.
+
+### Phase 6 — Testing and Deployment
+- Execute unit tests.
+- Execute integration tests.
+- Execute end-to-end tests.
+- Perform security checks.
+- Verify production configuration.
+- Prepare deployment documentation.
+
+# 18. Definition of Done
+
+The MVP is considered complete when:
+
+- All P0 features are implemented.
+- The real TTS provider works.
+- Audio generation is verified.
+- Playback works correctly.
+- Downloaded files are valid.
+- Supported language and voice options are verified.
+- Error handling is implemented.
+- API credentials are protected.
+- Core functionality works without an LLM.
+- Critical automated tests pass.
+- Documentation is complete.
+- Known limitations are documented honestly.
+
+# 19. Future Enhancements
+
+Potential future improvements include:
+
+- More Indian and international languages.
+- More natural and expressive voices.
+- Pronunciation dictionaries.
+- PDF and DOCX input.
+- Offline text-to-speech.
+- Audio library and organization.
+- Word-level audio highlighting.
+- Advanced narration styles.
+- Optional multilingual text enhancement.
+
+# 20. Final Product Direction
+
+The Text-to-Voice Application should be developed as a reliable multilingual TTS platform with a strong focus on speech generation, voice selection, customization, playback, and downloading.
+
+The core application must remain independent of LLM services. Optional AI features should improve the user experience without becoming a dependency for basic speech generation.
+
+**Primary success measure:** A user can enter valid text, choose a verified language and voice, generate usable speech, listen to it, and download the resulting audio reliably.
