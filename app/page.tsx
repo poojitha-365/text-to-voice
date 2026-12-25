@@ -15,7 +15,9 @@ type Language = {
   name: string;
 };
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const API_URL = (
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000"
+).replace(/\/+$/, "");
 const MAX_CHARACTERS = 5000;
 
 function formatTime(seconds: number) {
@@ -28,7 +30,7 @@ export default function Home() {
   const [text, setText] = useState("");
   const [languages, setLanguages] = useState<Language[]>([]);
   const [voices, setVoices] = useState<Voice[]>([]);
-  const [language, setLanguage] = useState("en-US");
+  const [language, setLanguage] = useState("");
   const [voice, setVoice] = useState("");
   const [speed, setSpeed] = useState(1);
   const [pitch, setPitch] = useState(0);
@@ -38,6 +40,12 @@ export default function Home() {
   const [currentTime, setCurrentTime] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [languageLoading, setLanguageLoading] = useState(true);
+  const [voiceLoading, setVoiceLoading] = useState(false);
+  const [languageError, setLanguageError] = useState("");
+  const [voiceError, setVoiceError] = useState("");
+  const [languageRetry, setLanguageRetry] = useState(0);
+  const [voiceRetry, setVoiceRetry] = useState(0);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -45,47 +53,114 @@ export default function Home() {
   useEffect(() => {
     const controller = new AbortController();
     async function loadLanguages() {
+      setLanguageLoading(true);
+      setLanguageError("");
       try {
         const response = await fetch(`${API_URL}/api/v1/tts/languages`, {
           signal: controller.signal,
         });
-        if (!response.ok) throw new Error("Language service unavailable");
-        const data = (await response.json()) as { languages: Language[] };
-        setLanguages(data.languages);
-        if (data.languages[0]) setLanguage(data.languages[0].code);
+        if (!response.ok) {
+          throw new Error(`Language service returned HTTP ${response.status}`);
+        }
+        const data = (await response.json()) as
+          | { languages?: Language[] }
+          | Language[]
+          | { data?: Language[] };
+        const items = Array.isArray(data)
+          ? data
+          : "languages" in data && Array.isArray(data.languages)
+            ? data.languages
+            : "data" in data && Array.isArray(data.data)
+              ? data.data
+              : [];
+        const validLanguages = items.filter(
+          (item): item is Language =>
+            typeof item.code === "string" &&
+            typeof item.name === "string" &&
+            item.code.length > 0 &&
+            item.name.length > 0,
+        );
+        if (!validLanguages.length) {
+          throw new Error("The language service returned no usable languages");
+        }
+        setLanguages(validLanguages);
+        setLanguage((current) =>
+          validLanguages.some((item) => item.code === current)
+            ? current
+            : validLanguages[0].code,
+        );
       } catch (err) {
         if ((err as Error).name !== "AbortError") {
-          setError("Could not reach the speech service. Start the backend and refresh.");
+          setLanguages([]);
+          setLanguage("");
+          setLanguageError(
+            `Could not load languages. ${(err as Error).message}`,
+          );
         }
+      } finally {
+        if (!controller.signal.aborted) setLanguageLoading(false);
       }
     }
     loadLanguages();
     return () => controller.abort();
-  }, []);
+  }, [languageRetry]);
 
   useEffect(() => {
     const controller = new AbortController();
     async function loadVoices() {
+      setVoiceLoading(true);
+      setVoiceError("");
       setVoice("");
       setVoices([]);
+      if (!language) {
+        setVoiceLoading(false);
+        return;
+      }
       try {
         const response = await fetch(
           `${API_URL}/api/v1/tts/voices?language=${encodeURIComponent(language)}`,
           { signal: controller.signal },
         );
-        if (!response.ok) throw new Error("Voice service unavailable");
-        const data = (await response.json()) as Voice[];
-        setVoices(data);
-        if (data[0]) setVoice(data[0].id);
+        if (!response.ok) {
+          throw new Error(`Voice service returned HTTP ${response.status}`);
+        }
+        const data = (await response.json()) as
+          | Voice[]
+          | { voices?: Voice[] }
+          | { data?: Voice[] };
+        const items = Array.isArray(data)
+          ? data
+          : "voices" in data && Array.isArray(data.voices)
+            ? data.voices
+            : "data" in data && Array.isArray(data.data)
+              ? data.data
+              : [];
+        const validVoices = items.filter(
+          (item): item is Voice =>
+            typeof item.id === "string" &&
+            typeof item.name === "string" &&
+            typeof item.locale === "string" &&
+            item.id.length > 0 &&
+            item.locale === language,
+        );
+        if (!validVoices.length) {
+          throw new Error(`No voices are available for ${language}`);
+        }
+        setVoices(validVoices);
+        setVoice(validVoices[0].id);
       } catch (err) {
         if ((err as Error).name !== "AbortError") {
-          setError("Could not load voices for this language.");
+          setVoiceError(
+            `Could not load voices. ${(err as Error).message}`,
+          );
         }
+      } finally {
+        if (!controller.signal.aborted) setVoiceLoading(false);
       }
     }
     loadVoices();
     return () => controller.abort();
-  }, [language]);
+  }, [language, voiceRetry]);
 
   useEffect(() => {
     return () => {
@@ -221,21 +296,54 @@ export default function Home() {
 
           <label className={styles.field}>
             <span>Language</span>
-            <select value={language} onChange={(event) => setLanguage(event.target.value)}>
+            <select
+              value={language}
+              onChange={(event) => setLanguage(event.target.value)}
+              disabled={languageLoading || !!languageError}
+            >
+              {!language && (
+                <option value="">
+                  {languageLoading ? "Loading languages..." : "Select a language"}
+                </option>
+              )}
               {languages.map((item) => (
                 <option key={item.code} value={item.code}>{item.name}</option>
               ))}
             </select>
+            {languageError && (
+              <div className={styles.loadError} role="alert">
+                <span>{languageError}</span>
+                <button type="button" onClick={() => setLanguageRetry((value) => value + 1)}>
+                  Retry
+                </button>
+              </div>
+            )}
           </label>
 
           <label className={styles.field}>
             <span>Voice</span>
-            <select value={voice} onChange={(event) => setVoice(event.target.value)} disabled={!voices.length}>
-              {!voices.length && <option>Loading voices...</option>}
+            <select
+              value={voice}
+              onChange={(event) => setVoice(event.target.value)}
+              disabled={!language || voiceLoading || !!voiceError}
+            >
+              {!voice && (
+                <option value="">
+                  {voiceLoading ? "Loading voices..." : "Select a voice"}
+                </option>
+              )}
               {voices.map((item) => (
                 <option key={item.id} value={item.id}>{item.name} · {item.gender}</option>
               ))}
             </select>
+            {voiceError && (
+              <div className={styles.loadError} role="alert">
+                <span>{voiceError}</span>
+                <button type="button" onClick={() => setVoiceRetry((value) => value + 1)}>
+                  Retry
+                </button>
+              </div>
+            )}
           </label>
 
           <div className={styles.sliderGroup}>
@@ -253,7 +361,20 @@ export default function Home() {
             </label>
           </div>
 
-          <button className={styles.generateButton} type="button" onClick={generateAudio} disabled={loading}>
+          <button
+            className={styles.generateButton}
+            type="button"
+            onClick={generateAudio}
+            disabled={
+              loading ||
+              languageLoading ||
+              voiceLoading ||
+              !language ||
+              !voice ||
+              !languages.some((item) => item.code === language) ||
+              !voices.some((item) => item.id === voice)
+            }
+          >
             {loading ? "Generating..." : "Generate speech"}
             <span aria-hidden="true">→</span>
           </button>

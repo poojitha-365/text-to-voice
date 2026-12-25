@@ -192,6 +192,31 @@
   outline: none;
 }
 
+.loadError {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff0ee;
+  color: #9c2f24;
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.loadError button {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: #9c2f24;
+  cursor: pointer;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
 .sliderGroup {
   display: grid;
   gap: 20px;
