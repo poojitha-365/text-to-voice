@@ -15,7 +15,7 @@ body {
 }
 
 body {
-  background: #f4f1ea;
+  background: #f4f7fb;
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -32,6 +32,6 @@ a:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 input:focus-visible {
-  outline: 3px solid rgba(45, 90, 69, .35);
+  outline: 3px solid rgba(37, 99, 235, .45);
   outline-offset: 2px;
 }
